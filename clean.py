@@ -2,6 +2,10 @@ import os
 import sys
 import pandas as pd
 
+email = os.environ.get("EMAIL_USER")
+if email is None:
+    sys.exit("EMAIL_USER is not set.")
+
 password = os.environ.get("EMAIL_PASS")
 if password is None:
     sys.exit("EMAIL_PASS is not set.")
