@@ -1,4 +1,10 @@
+import os
+import sys
 import pandas as pd
+
+password = os.environ.get("EMAIL_PASS")
+if password is None:
+    sys.exit("EMAIL_PASS is not set.")
 
 df = pd.read_csv("sales.csv")   #pd.read - reads the CSV into a DataFrame
 
